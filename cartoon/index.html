@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>3D Flip Motion</title>
+<meta name="description" content="3D Flip Motion makes 3D cartoon videos and images from your words and pictures, in Chrome. By Hirable Concepts.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#1b1430"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="3D Flip Motion">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap">
+<style>
+:root{color-scheme:light dark;--desk:light-dark(#e9e6f1,#120e20);--panel:light-dark(#fff,#1e1832);--ink:light-dark(#1b1430,#f4f0ff);--soft:light-dark(#625a78,#b3aacb);--line:light-dark(#dcd7e8,#3a3253);--bar:#1b1430;--red:#ffb81c;--on:#1b1430;--redtext:light-dark(#7d4c00,#ffcb57);--sel:light-dark(#ffefc7,#43340f)}
+:root[data-c=violet]{--red:#6b3df5;--on:#fff;--redtext:light-dark(#5227d6,#b9a1ff);--sel:light-dark(#e9e1ff,#33236b)}
+:root[data-c=green]{--red:#00a86b;--on:#04140d;--redtext:light-dark(#00673f,#4fe0a6);--sel:light-dark(#d3f5e6,#0c4a33)}
+:root[data-c=blue]{--red:#1677ff;--on:#fff;--redtext:light-dark(#0a55c4,#8cbcff);--sel:light-dark(#dceaff,#14386f)}
+:root[data-c=orange]{--red:#ff6a1a;--on:#1f0d02;--redtext:light-dark(#a83c00,#ffa06a);--sel:light-dark(#ffe3d3,#57270d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--desk);color:var(--ink);font:16px/1.45 Archivo,"Helvetica Neue",Arial,sans-serif;overflow:hidden;width:100%;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{border:0;background:none;min-width:44px;height:44px;padding:0 10px;border-radius:8px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+button:disabled{opacity:.35}button{transition:transform .12s,background-color .15s}button:active{transform:scale(.96)}
+:focus-visible{outline:3px solid var(--red);outline-offset:1px}
+svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#boot{position:fixed;inset:0;z-index:4;background:var(--panel);display:grid;grid-template-rows:auto minmax(0,1fr);overflow:auto}
+#boot>b{background:var(--bar);color:#fff;font-size:20px;font-weight:850;padding:12px 16px;min-height:52px}
+#boot>div{width:100%;max-width:760px;margin:0 auto;align-content:start;display:grid}
+#boot .in{position:relative;z-index:2;background:var(--panel);padding:16px;display:grid;gap:12px}
+#boot h2{margin:0;font-size:26px;font-weight:850;font-stretch:112%;line-height:1.1}
+#boot .t{font-size:20px;font-weight:850;font-stretch:112%}#boot textarea{font:17px/1.5 Archivo,Arial,sans-serif;white-space:pre-wrap;height:auto;min-height:22vh;resize:none;padding:14px;border:2px solid var(--line);border-radius:12px}#boot .u{display:grid;place-items:center;min-height:56px;border-radius:12px;border:2px dashed var(--line);font-size:16px;font-weight:700;cursor:pointer}
+#bfile{position:absolute;opacity:0;width:1px;height:1px}#bfile:focus-visible+span{outline:3px solid var(--ink);outline-offset:6px}
+#boot p{margin:0;color:var(--soft)}
+#note{position:fixed;left:50%;top:66px;z-index:9;transform:translateX(-50%);background:var(--bar);color:#fff;padding:9px 16px;border-radius:8px;font-size:15px;width:max-content;max-width:88%;text-align:center;pointer-events:none}
+</style>
+<div id="boot"><b>3D Flip Motion</b><div><div class="in"><label class="t" for="btext">Your script or prompt</label><textarea id="btext" placeholder="Morning. Tunde walks into the market with his bag.&#10;Tunde: Good morning, Mama Ngozi!"></textarea><label class="u"><input id="bfile" type="file" accept="image/*" multiple><span>Add reference pictures</span></label><p id="bsay" role="status">Opening the studio</p><button id="bagain" class="go" hidden>Try again</button></div></div></div>
+<div id="note" role="status" hidden></div>
+<style>
+dialog{border:0;padding:0;background:var(--panel);color:var(--ink);width:min(560px,100%);max-width:100%;max-height:82%;margin:auto auto 0;border-radius:16px 16px 0 0;overflow:auto}
+dialog::backdrop{background:#0006}
+@media(min-width:760px){dialog{margin:auto;border-radius:14px}}
+.dh{position:sticky;top:0;z-index:1;background:var(--panel);display:flex;align-items:center;justify-content:space-between;padding:8px 8px 4px 18px}.dh h2{margin:0;font-size:22px;font-weight:800;font-stretch:112%}
+.db{padding:4px 18px 22px;display:grid;gap:14px}.db p{margin:0;color:var(--soft);font-size:15px}
+.row{display:flex;align-items:center;gap:10px}.row>span{flex:1}.row input[type=range]{flex:2;accent-color:var(--red);height:32px}
+.big{border:1.5px solid var(--line);height:auto;min-height:52px;padding:8px 14px;justify-content:flex-start;text-align:left;width:100%}.big small{display:block;color:var(--soft);font-size:14px;font-weight:400}.big span{font-weight:650}
+.go{background:var(--red);color:var(--on);font-weight:700;width:100%}
+.sw{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:7px}.sw button{min-width:0;padding:0;height:auto;aspect-ratio:1;border-radius:50%;border:1px solid var(--line)}.sw [aria-pressed=true]{box-shadow:0 0 0 2px var(--panel),0 0 0 5px var(--red)}
+input[type=text],input[type=number],select,textarea{font-size:16px;background:var(--desk);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:8px 10px;width:100%}
+textarea{font:14px/1.45 ui-monospace,Menlo,Consolas,monospace;height:38vh;-webkit-user-select:text;user-select:text;white-space:pre;overflow:auto}
+input[type=color]{width:52px;height:44px;padding:2px;border:1px solid var(--line);border-radius:8px;background:none}
+label.ck{display:flex;gap:10px;align-items:center;min-height:36px}label.ck input{width:22px;height:22px;accent-color:var(--red)}
+.lay{display:flex;align-items:center;gap:2px;border-radius:9px;border:1.5px solid var(--line)}.lay.on{border-color:var(--red);background:var(--sel)}.lay>button:nth-child(2){flex:1;justify-content:flex-start;flex-direction:column;align-items:flex-start;gap:0;height:52px;font-weight:650;line-height:1.25}.lay small{font-weight:400;color:var(--soft);font-size:13px}
+summary{min-height:36px;cursor:pointer;font-weight:650}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}.tabs button{height:38px;padding:0 12px;border:1.5px solid var(--line);font-size:15px;font-weight:600}.tabs [aria-pressed=true]{background:var(--red);border-color:var(--red);color:var(--on)}
+.db textarea.say{font:16px/1.45 Archivo,Arial,sans-serif;height:auto;min-height:96px;white-space:pre-wrap;resize:vertical}
+.db h3{margin:6px 0 -4px;font-size:17px;font-weight:750}
+.who{display:flex;gap:12px;align-items:center;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;text-align:left;width:100%;height:auto;justify-content:flex-start}.who img{width:52px;height:78px;object-fit:contain;background:#8d8a87;border-radius:6px}.who b{display:block;font-size:18px}.who small{color:var(--soft);font-size:14px}
+.vs{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}.vs>div{display:grid;gap:4px}.vs img{width:100%;height:130px;object-fit:contain;background:#8d8a87;border-radius:8px}.vs select{padding:4px 6px;font-size:16px}.vs button{height:40px;font-size:14px;border:1.5px solid var(--line);padding:0 4px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pick{border:1.5px dashed var(--soft);height:104px;padding:0;overflow:hidden;font-size:15px;font-weight:600;flex-direction:column}.pick img{width:100%;height:100%;object-fit:cover}
+progress{width:100%;accent-color:var(--red);height:14px}
+#err{color:var(--redtext);font-size:15px;white-space:pre-wrap}
+</style>
+<dialog id="dlg" aria-labelledby="dt"><div class="dh"><h2 id="dt"></h2><button id="dx" aria-label="Close"><svg class="i"><use href="#x"/></svg></button></div><div class="db" id="dbody"></div></dialog>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+
+
+
+
+
+
+
+
+<symbol id="play-i" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></symbol>
+<symbol id="prev-i" viewBox="0 0 24 24"><path d="M15 5l-8 7 8 7"/></symbol>
+
+<symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol><symbol id="bin" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+
+</defs></svg>
+<script>try{const c=localStorage.c3dColour;if(c)document.documentElement.dataset.c=c}catch{}</script><script src="tilt.js"></script><script src="shell.js"></script><script src="mp4-muxer.js" async></script>
+</body></html>
