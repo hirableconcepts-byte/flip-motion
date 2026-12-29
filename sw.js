@@ -1,5 +1,5 @@
 /* keeps Flip Motion on the phone. New files are fetched first when there is a connection. */
-const C='flip-3d-1';
+const C='flip-3d-2';
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>Promise.allSettled(['./','shell.js','tilt.js','manifest.webmanifest','icon-192.png','cine/hero0.jpg'].map(u=>c.add(u)))))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>clients.claim())));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin||e.request.headers.has('range'))return;
